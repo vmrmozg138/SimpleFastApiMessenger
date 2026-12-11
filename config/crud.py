@@ -41,10 +41,14 @@ async def get_private_messages(db: AsyncSession, user_id: int):
     return result.scalars().all()
 
 
-async def mark_message_as_read(db: AsyncSession, message_id: int):
+async def mark_message_as_read(
+        db: AsyncSession,
+        message_id: int,
+        receiver_id: int):
     result = await db.execute(
         select(PrivateMessage).where(
-            PrivateMessage.id == message_id
+            PrivateMessage.id == message_id,
+            PrivateMessage.receiver_id == receiver_id
         )
     )
 
@@ -53,7 +57,7 @@ async def mark_message_as_read(db: AsyncSession, message_id: int):
     if db_message is None:
         return None
 
-    db_message.read = 1
+    db_message.read = True
 
     await db.commit()
     await db.refresh(db_message)

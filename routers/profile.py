@@ -26,8 +26,8 @@ async def read_profile(
 ):
     if current_user.id != user_id:
         raise HTTPException(
-            status_code=403,
-            detail="Нет доступа к чужому профилю"
+            status_code=404,
+            detail="Профиль не найден"
         )
     return await get_user(db, user_id)
 
@@ -42,7 +42,7 @@ async def update_profile(
 ):
     if current_user.id != user_id:
         raise HTTPException(
-            status_code=403,
-            detail="Нет доступа к чужому профилю"
+            status_code=404,
+            detail="Профиль не найден"
         )
     return await update_user_profile(db, user_id, name, email)
